@@ -10,9 +10,9 @@ import geocoder
 import uuid
 
 # Configuration du serveur
-SERVER_URL = "http://192.168.1.21:8000"
+SERVER_URL = "http://172.20.10.2:8000"
 ZOMBIE_ID = f"zombie-{uuid.uuid4().hex[:6]}"
-WEBSOCKET_URL = f"ws://192.168.1.21:8000/ws/{ZOMBIE_ID}"
+WEBSOCKET_URL = f"ws://172.20.10.2:8000/ws/{ZOMBIE_ID}"
 
 # Configuration des logs
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
