@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    networks:
+      - zombie-network
+
+  client:
+    build: ./client
+    networks:
+      - zombie-network
+    depends_on:
+      - backend
+
+  dashboard:
+    build: ./frontend
+    ports:
+      - "8501:8501"
+    networks:
+      - zombie-network
+    depends_on:
+      - backend
+
+networks:
+  zombie-network:
+    driver: bridge
