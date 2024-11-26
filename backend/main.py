@@ -81,17 +81,13 @@ async def websocket_dashboard(websocket: WebSocket):
         print("Dashboard déconnecté")
 
 
+# Endpoint pour obtenir l'état des zombies
 @app.get("/zombies")
 async def get_zombies():
-    with lock:
-        if not zombies:
-            return {"message": "Aucun zombie connecté"}
-        return {zombie_id: {
-            "ip": info.get("ip", "N/A"),
-            "os": info.get("os", "N/A"),
-            "geolocation": info.get("geolocation", {}),
-            "last_seen": info.get("last_seen", 0)
-        } for zombie_id, info in zombies.items()}
+    if not zombies:
+        return {"message": "Aucun zombie connecté"}
+    # Retourne la liste des zombies et leurs informations
+    return zombies
 
 
 @app.post("/command_output")
