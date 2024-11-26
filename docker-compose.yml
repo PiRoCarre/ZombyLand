@@ -5,11 +5,19 @@ services:
     build: ./backend
     ports:
       - "8000:8000"
+    volumes:
+      - ./import.properties:/app/import.properties # Monte le fichier dans le backend
+    environment:
+      - CONFIG_FILE=/app/import.properties         # Définit la variable d'environnement
     networks:
       - zombie-network
 
   client:
     build: ./client
+    volumes:
+      - ./import.properties:/app/import.properties # Monte le fichier dans le client (si nécessaire)
+    environment:
+      - CONFIG_FILE=/app/import.properties
     networks:
       - zombie-network
     depends_on:
@@ -19,6 +27,10 @@ services:
     build: ./frontend
     ports:
       - "8501:8501"
+    volumes:
+      - ./import.properties:/app/import.properties # Monte le fichier dans le dashboard (si nécessaire)
+    environment:
+      - CONFIG_FILE=/app/import.properties
     networks:
       - zombie-network
     depends_on:
