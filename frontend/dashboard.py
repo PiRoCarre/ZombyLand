@@ -6,7 +6,7 @@ import time
 
 app = Flask(__name__)
 socketio = SocketIO(app)
-SERVER_URL = "http://192.168.1.21:8000"
+SERVER_URL = "http://172.20.10.2:8000"
 
 # Dictionary to store zombie information
 zombies = {}
