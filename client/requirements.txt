@@ -1,0 +1,11 @@
+requests
+pynput
+websocket-client
+pyautogui
+Werkzeug
+flask
+flask_socketio
+geocoder
+uvicorn
+fastapi
+uuid
