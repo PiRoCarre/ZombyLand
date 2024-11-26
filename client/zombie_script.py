@@ -5,17 +5,25 @@ import json
 import threading
 import subprocess
 import logging
+import configparser
 from websocket import create_connection, WebSocket
 import geocoder
 import uuid
 
+# Chargement de la configuration
+config = configparser.ConfigParser()
+config.read('import.properties')
+
 # Configuration du serveur
-SERVER_URL = "http://192.168.1.21:8000"
+SERVER_URL = config['DEFAULT'].get('SERVER_URL')
 ZOMBIE_ID = f"zombie-{uuid.uuid4().hex[:6]}"
-WEBSOCKET_URL = f"ws://192.168.1.21:8000/ws/{ZOMBIE_ID}"
+WEBSOCKET_URL = config['DEFAULT'].get('WEBSOCKET_URL')
 
 # Configuration des logs
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+
+logging.info(f"SERVER_URL: {SERVER_URL}")
+logging.info(f"WEBSOCKET_URL: {WEBSOCKET_URL}")
 
 def get_check_in_info():
     """Récupère les informations de géolocalisation et système pour le check-in."""

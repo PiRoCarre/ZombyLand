@@ -1,12 +1,16 @@
 from flask import Flask, render_template, request, jsonify
 from flask_socketio import SocketIO, emit
+import configparser
 import requests
 import threading
 import time
 
+config = configparser.ConfigParser()
+config.read('import.properties')
+
 app = Flask(__name__)
 socketio = SocketIO(app)
-SERVER_URL = "http://192.168.1.21:8000"
+SERVER_URL = config['DEFAULT'].get('SERVER_URL')
 
 # Dictionary to store zombie information
 zombies = {}
