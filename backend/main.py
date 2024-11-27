@@ -99,7 +99,6 @@ async def command_output(zombie_id: str, output: str):
         zombies[zombie_id]["last_result"] = output
     return {"status": "output reçu", "zombie_id": zombie_id}
 
-
 @app.websocket("/ws/{zombie_id}")
 async def websocket_endpoint(websocket: WebSocket, zombie_id: str):
     await websocket.accept()
@@ -120,6 +119,9 @@ async def websocket_endpoint(websocket: WebSocket, zombie_id: str):
         while True:
             data = await websocket.receive_text()
             with lock:
+                # Mettre à jour last_seen à chaque message reçu
+                zombies[zombie_id]["last_seen"] = time.time()
+
                 if data.startswith("result:"):
                     zombies[zombie_id]["last_result"] = data[len("result:"):].strip()
                 elif data.startswith("check_in:"):
