@@ -2,3 +2,4 @@ fastapi
 uvicorn[standard]
 requests
 websocket-client
+python-socketio[asyncio]
