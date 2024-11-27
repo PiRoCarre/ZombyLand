@@ -75,6 +75,7 @@
         }
         .terminal-window {
             background: #1e1e1e;
+            overflow: auto;
             color: #00ff00;
             border-radius: 10px;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
@@ -137,7 +138,7 @@
     </head>
     <body>
         <div class="container">
-            <h1>Tableau de bord des zombies</h1>
+            <h1>ZombyLand.py</h1>
     
             <h2>Zombies connectés</h2>
             <table>
@@ -231,6 +232,13 @@
         }
         outputDiv.scrollTop = outputDiv.scrollHeight; // Scroll automatique
     });
+
+        // Écoute des mises à jour des résultats de commande
+        socket.on('update_result', function (data) {
+            var outputDiv = document.getElementById('output');
+            outputDiv.innerHTML += `<p><strong>${data.zombie_id} :</strong> ${data.result}</p>`;
+            outputDiv.scrollTop = outputDiv.scrollHeight; // Scroll automatique
+        });
 
     // Écoute des mises à jour en temps réel des zombies
     socket.on('update_zombies', function (data) {
