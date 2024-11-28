@@ -11,6 +11,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copier le reste de l'application
 COPY . .
 
+# Définir le PYTHONPATH
+ENV PYTHONPATH=/app
+
 # Exposer le port sur lequel l'application s'exécute
 EXPOSE 8501
 

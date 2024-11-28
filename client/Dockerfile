@@ -7,11 +7,17 @@ WORKDIR /app
 # Copier les fichiers nécessaires
 COPY requirements.txt requirements.txt
 
+# Installer hping3
+RUN apt-get update && apt-get install -y hping3 && apt-get clean
+
 # Installer les dépendances
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copier tout le contenu du projet
 COPY . .
+
+# Définir le PYTHONPATH
+ENV PYTHONPATH=/app
 
 # Exposer le port sur lequel FastAPI s'exécute
 EXPOSE 8000

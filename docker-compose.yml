@@ -7,6 +7,8 @@ services:
       - "8000:8000"
     volumes:
       - ./import.properties:/app/import.properties # Monte le fichier dans le backend
+      - ./client:/app/client                        # Partage le dossier client
+      - ./frontend:/app/frontend                    # Partage le dossier frontend
     environment:
       - CONFIG_FILE=/app/import.properties         # Définit la variable d'environnement
     networks:
@@ -15,7 +17,9 @@ services:
   client:
     build: ./client
     volumes:
-      - ./import.properties:/app/import.properties # Monte le fichier dans le client (si nécessaire)
+      - ./import.properties:/app/import.properties # Monte le fichier dans le backend
+      - ./client:/app/client                        # Partage le dossier client
+      - ./frontend:/app/frontend                    # Partage le dossier frontend
     environment:
       - CONFIG_FILE=/app/import.properties
     networks:
@@ -28,7 +32,9 @@ services:
     ports:
       - "8501:8501"
     volumes:
-      - ./import.properties:/app/import.properties # Monte le fichier dans le dashboard (si nécessaire)
+      - ./import.properties:/app/import.properties # Monte le fichier dans le backend
+      - ./client:/app/client                        # Partage le dossier client
+      - ./frontend:/app/frontend                    # Partage le dossier frontend
     environment:
       - CONFIG_FILE=/app/import.properties
     networks:
